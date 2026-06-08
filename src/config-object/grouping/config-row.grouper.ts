@@ -1,16 +1,14 @@
 /**
- * Phân nhóm hàng sheet Overview theo mã G1–G4.
  * Groups Overview sheet rows by G1–G4 codes.
  */
 
 import { GroupedConfigRows, ConfigObjectRawRow } from '../types/config-object.types';
 
 /**
- * Parse mã nhóm từ cột `group` (regex `^G([1-4])`).
  * Parses a group code from the `group` column (regex `^G([1-4])`).
  *
- * @param groupValue - Giá trị cột group / Group column value
- * @returns `G1`–`G4` hoặc `null` nếu không khớp / Group key or null
+ * @param groupValue - Group column value
+ * @returns Group key or null
  */
 export function getConfigGroupKey(groupValue: unknown): 'G1' | 'G2' | 'G3' | 'G4' | null {
   const normalizedGroup = String(groupValue ?? '').trim().toUpperCase();
@@ -24,18 +22,17 @@ export function getConfigGroupKey(groupValue: unknown): 'G1' | 'G2' | 'G3' | 'G4
 }
 
 /**
- * Phân loại rows theo nhóm execution plan.
  * Splits rows into execution plan group buckets.
  *
- * | Mã | Nhóm output |
- * |----|-------------|
+ * | Code | Output group |
+ * |------|--------------|
  * | G1 | direct_columns |
  * | G2 | mapping_columns |
  * | G3 | label_columns |
  * | G4 | computing_columns |
  *
- * @param rows - Rows đã parse snake_case / Parsed snake_case rows
- * @returns Rows đã phân nhóm / Grouped rows
+ * @param rows - Parsed snake_case rows
+ * @returns Grouped rows
  */
 export function groupConfigRows(rows: ConfigObjectRawRow[]): GroupedConfigRows {
   const grouped: GroupedConfigRows = {

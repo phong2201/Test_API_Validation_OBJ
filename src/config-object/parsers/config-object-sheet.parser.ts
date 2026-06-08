@@ -1,5 +1,4 @@
 /**
- * Parse sheet Overview thành rows snake_case.
  * Parses the Overview sheet into snake_case rows.
  */
 
@@ -8,11 +7,10 @@ import { ConfigObjectRawRow } from '../types/config-object.types';
 import { normalizeHeaders } from '../utils/config-object.utils';
 
 /**
- * Đọc sheet Overview: bỏ 2 dòng đầu, header row 1, filter dòng trống.
  * Reads the Overview sheet: skips first 2 rows, uses row 1 as header, filters empty rows.
  *
- * @param sheet - Worksheet Overview / Overview worksheet
- * @returns Rows với key snake_case / Rows with snake_case keys
+ * @param sheet - Overview worksheet
+ * @returns Rows with snake_case keys
  */
 export function parseSheetToSnakeCaseRows(sheet: XLSX.WorkSheet): ConfigObjectRawRow[] {
   const sheetRows = XLSX.utils.sheet_to_json(sheet, {

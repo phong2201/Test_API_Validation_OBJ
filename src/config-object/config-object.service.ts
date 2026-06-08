@@ -10,10 +10,8 @@ import { ConfigObjectBuildResult } from './types/config-object.types';
 import { findSheetName } from './utils/config-object.utils';
 
 /**
- * Service orchestration build config object (execution plan).
  * Orchestration service for building the config object execution plan.
  *
- * Luồng: Load Drive → Parse sheet Overview → Build plan → Ghi JSON.
  * Flow: Load from Drive → Parse Overview sheet → Build plan → Write JSON.
  *
  * @see loadClientConfigWorkbook
@@ -30,13 +28,12 @@ export class ConfigObjectService {
   }
 
   /**
-   * Tạo file `{clientName}_config_object.json` từ sheet Overview trên Drive.
    * Creates `{clientName}_config_object.json` from the Overview sheet on Drive.
    *
-   * @param clientName - Tên client (không kèm suffix) / Client name without suffix
-   * @returns Metadata file và execution plan / File metadata and config object payload
-   * @throws {HttpException} NOT_FOUND khi thiếu file hoặc sheet Overview / When file or sheet is missing
-   * @throws {HttpException} INTERNAL_SERVER_ERROR khi lỗi Drive API / On Drive API errors
+   * @param clientName - Client name without suffix
+   * @returns File metadata and config object payload
+   * @throws {HttpException} NOT_FOUND when file or sheet is missing
+   * @throws {HttpException} INTERNAL_SERVER_ERROR on Drive API errors
    */
   async buildConfigObject(clientName: string): Promise<ConfigObjectBuildResult> {
     try {
@@ -48,7 +45,7 @@ export class ConfigObjectService {
 
       const overviewSheetName = findSheetName(workbook.SheetNames, 'Overview');
       if (!overviewSheetName) {
-        throw new HttpException('Không tìm thấy sheet Overview', HttpStatus.NOT_FOUND);
+        throw new HttpException('Overview sheet not found', HttpStatus.NOT_FOUND);
       }
 
       const normalizedRows = parseSheetToSnakeCaseRows(workbook.Sheets[overviewSheetName]);
@@ -76,7 +73,7 @@ export class ConfigObjectService {
         throw error;
       }
 
-      throw new HttpException(`Lỗi Drive API: ${error.message}`, HttpStatus.INTERNAL_SERVER_ERROR);
+      throw new HttpException(`Drive API error: ${error.message}`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 }

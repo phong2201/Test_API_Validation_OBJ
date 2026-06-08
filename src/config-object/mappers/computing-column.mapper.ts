@@ -1,5 +1,4 @@
 /**
- * Mapper cột computing (nhóm G4).
  * Mapper for computing columns (G4 group).
  */
 
@@ -8,15 +7,13 @@ import { resolveOutputField } from '../resolvers/config-field.resolver';
 import { toBoolean, toSnakeCase } from '../utils/config-object.utils';
 
 /**
- * Map rows G4 thành `ComputingColumn[]` — parse và resolve công thức.
  * Maps G4 rows to `ComputingColumn[]` — parses and resolves formulas.
  *
- * Resolve runtime sau G1–G3.
  * Resolved at runtime after G1–G3 columns.
  *
- * @param rows - Rows nhóm G4 / G4 group rows
- * @param fieldMap - Từ điển tham chiếu field / Field reference map
- * @returns Cột computing đã map / Mapped computing columns
+ * @param rows - G4 group rows
+ * @param fieldMap - Field reference map
+ * @returns Mapped computing columns
  */
 export function mapComputingColumns(
   rows: ConfigObjectRawRow[],

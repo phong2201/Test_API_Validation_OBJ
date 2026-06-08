@@ -1,5 +1,4 @@
 /**
- * NestJS module cung cấp mapping lookup (Model/Shop/Label sheets).
  * NestJS module for mapping lookup data (Model/Shop/Label sheets).
  *
  * Providers: `MappingLookupService`

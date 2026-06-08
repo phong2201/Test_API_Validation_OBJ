@@ -1,5 +1,4 @@
 /**
- * Mapper cột direct (nhóm G1).
  * Mapper for direct columns (G1 group).
  */
 
@@ -8,14 +7,12 @@ import { resolveDirectType, resolveMappingTable, resolveOutputField } from '../r
 import { toBoolean } from '../utils/config-object.utils';
 
 /**
- * Map rows G1 thành `DirectColumn[]` theo loại 1/2/3.
  * Maps G1 rows to `DirectColumn[]` based on direct type 1/2/3.
  *
- * Runtime: map thẳng Solr, `transform`, hoặc `mapping_table` + `mapping_field`.
  * Runtime: direct Solr map, transform, or mapping_table + mapping_field resolve.
  *
- * @param rows - Rows nhóm G1 / G1 group rows
- * @returns Cột direct đã map / Mapped direct columns
+ * @param rows - G1 group rows
+ * @returns Mapped direct columns
  */
 export function mapDirectColumns(rows: ConfigObjectRawRow[]): DirectColumn[] {
   return rows.map((row) => {

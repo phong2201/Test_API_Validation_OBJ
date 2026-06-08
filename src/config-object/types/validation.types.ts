@@ -1,5 +1,4 @@
 /**
- * Kiểu dữ liệu kết quả validation Config Object.
  * Type definitions for Config Object validation results.
  */
 

@@ -1,5 +1,4 @@
 /**
- * Mapper cột label (nhóm G3).
  * Mapper for label columns (G3 group).
  */
 
@@ -8,14 +7,12 @@ import { resolveOutputField } from '../resolvers/config-field.resolver';
 import { toBoolean, toSnakeCase } from '../utils/config-object.utils';
 
 /**
- * Map rows G3 thành `LabelColumn[]`.
  * Maps G3 rows to `LabelColumn[]`.
  *
- * Runtime tra Label_Config trong `{client}_mapping_lookup.json`.
  * Runtime resolves via Label_Config in mapping lookup JSON.
  *
- * @param rows - Rows nhóm G3 / G3 group rows
- * @returns Cột label đã map / Mapped label columns
+ * @param rows - G3 group rows
+ * @returns Mapped label columns
  */
 export function mapLabelColumns(rows: ConfigObjectRawRow[]): LabelColumn[] {
   return rows.map((row) => {

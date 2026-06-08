@@ -1,5 +1,4 @@
 /**
- * Builder execution plan config object (không I/O).
  * Builds the config object execution plan (no I/O).
  */
 
@@ -13,20 +12,19 @@ import { mapLabelColumns } from '../mappers/label-column.mapper';
 import { mapComputingColumns } from '../mappers/computing-column.mapper';
 
 /**
- * Gom pipeline domain: field map → group → 4 mapper → execution plan.
  * Assembles the domain pipeline: field map → group → 4 mappers → config object.
  *
- * Thứ tự / Pipeline order:
+ * Pipeline order:
  * 1. `buildFieldReferenceMap(normalizedRows)`
  * 2. `groupConfigRows(normalizedRows)`
  * 3. `mapDirectColumns`, `mapMappingColumns`, `mapLabelColumns`, `mapComputingColumns`
- * 4. Tính `row_count` và assemble `ConfigObject`
+ * 4. Compute `row_count` and assemble `ConfigObject`
  *
- * @param workbook - Workbook config client / Client config workbook
- * @param configFileName - Tên file config gốc / Source config file name
- * @param overviewSheetName - Tên sheet Overview / Overview sheet name
- * @param normalizedRows - Rows đã parse / Parsed Overview rows
- * @returns Execution plan đầy đủ / Complete config object
+ * @param workbook - Client config workbook
+ * @param configFileName - Source config file name
+ * @param overviewSheetName - Overview sheet name
+ * @param normalizedRows - Parsed Overview rows
+ * @returns Complete config object
  */
 export function buildConfigObject(
   workbook: XLSX.WorkBook,

@@ -1,5 +1,4 @@
 /**
- * Xây từ điển tham chiếu field cho cột computing (G4).
  * Builds a field reference map for computing columns (G4).
  */
 
@@ -8,11 +7,10 @@ import { resolveOutputField } from '../resolvers/config-field.resolver';
 import { toSnakeCase } from '../utils/config-object.utils';
 
 /**
- * Tạo map `output_field_name` (lowercase) → field đã resolve.
  * Builds a map of lowercase `output_field_name` → resolved field.
  *
- * @param normalizedRows - Toàn bộ rows Overview / All Overview rows
- * @returns Map tra cứu biến công thức / Formula variable lookup map
+ * @param normalizedRows - All Overview rows
+ * @returns Formula variable lookup map
  */
 export function buildFieldReferenceMap(normalizedRows: ConfigObjectRawRow[]): Map<string, string> {
   const fieldReferenceMap = new Map<string, string>();

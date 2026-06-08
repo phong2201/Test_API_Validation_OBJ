@@ -9,14 +9,12 @@ import { buildMappingLookups } from './builders/mapping-lookup.builder';
 import { MappingLookupResult, RawSheetRows } from './types/mapping-lookup.types';
 
 /**
- * Service tải 3 sheet mapping lookup từ Google Drive.
  * Service for loading mapping lookup sheets from Google Drive.
  *
  * Extract: `Model_Mapping`, `Shop_Mapping`, `Label_Config`.
- * Output index `mappingLookups` keyed by ID cho resolve G2/G3.
  * Outputs ID-keyed `mappingLookups` index for G2/G3 resolve.
  *
- * Ghi kết quả ra `exports/{clientName}_mapping_lookup.json`.
+ * Writes result to `exports/{clientName}_mapping_lookup.json`.
  *
  * @see getGoogleDriveClient
  * @see getDriveFolderId
@@ -32,13 +30,12 @@ export class MappingLookupService {
   }
 
   /**
-   * Tải file `{clientName}_config` từ Drive, build index lookup, ghi JSON.
    * Downloads `{clientName}_config` from Drive, builds lookup index, writes JSON.
    *
-   * @param clientName - Tên client (không kèm `_config`) / Client name without suffix
-   * @returns Mapping lookup index với `mappingLookups` / ID-keyed mapping lookup result
-   * @throws {HttpException} NOT_FOUND khi không tìm thấy file / When config file is missing
-   * @throws {HttpException} INTERNAL_SERVER_ERROR khi lỗi Drive API / On Drive API errors
+   * @param clientName - Client name without `_config` suffix
+   * @returns ID-keyed mapping lookup result with `mappingLookups`
+   * @throws {HttpException} NOT_FOUND when config file is missing
+   * @throws {HttpException} INTERNAL_SERVER_ERROR on Drive API errors
    */
   async getMappingLookup(clientName: string): Promise<MappingLookupResult> {
     const targetFileName = `${clientName}_config`;
@@ -53,7 +50,7 @@ export class MappingLookupService {
 
       const files = searchRes.data.files;
       if (!files || files.length === 0) {
-        throw new HttpException(`Không tìm thấy file cho client: ${clientName}`, HttpStatus.NOT_FOUND);
+        throw new HttpException(`File not found for client: ${clientName}`, HttpStatus.NOT_FOUND);
       }
 
       const fileId = files[0].id;
@@ -117,16 +114,15 @@ export class MappingLookupService {
       return lookupResult;
     } catch (error) {
       if (error instanceof HttpException) throw error;
-      throw new HttpException(`Lỗi Drive API: ${error.message}`, HttpStatus.INTERNAL_SERVER_ERROR);
+      throw new HttpException(`Drive API error: ${error.message}`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 
   /**
-   * Gom stream Drive response thành Buffer.
    * Aggregates a Drive response stream into a Buffer.
    *
-   * @param stream - Readable stream từ Drive / Drive response stream
-   * @returns Buffer đầy đủ / Complete buffer
+   * @param stream - Drive response stream
+   * @returns Complete buffer
    */
   private readStreamToBuffer(stream: Readable): Promise<Buffer> {
     return new Promise((resolve, reject) => {

@@ -1,5 +1,4 @@
 /**
- * Mapper cột mapping (nhóm G2).
  * Mapper for mapping columns (G2 group).
  */
 
@@ -8,14 +7,12 @@ import { resolveOutputField } from '../resolvers/config-field.resolver';
 import { toBoolean, toSnakeCase } from '../utils/config-object.utils';
 
 /**
- * Map rows G2 thành `MappingColumn[]`.
  * Maps G2 rows to `MappingColumn[]`.
  *
- * Runtime tra `{client}_mapping_lookup.json` theo `mapping_sheet` + `mapping_field`.
  * Runtime resolves via mapping lookup JSON using mapping_sheet + mapping_field.
  *
- * @param rows - Rows nhóm G2 / G2 group rows
- * @returns Cột mapping đã map / Mapped mapping columns
+ * @param rows - G2 group rows
+ * @returns Mapped mapping columns
  */
 export function mapMappingColumns(rows: ConfigObjectRawRow[]): MappingColumn[] {
   return rows.map((row) => {

@@ -1,5 +1,4 @@
 /**
- * Tải workbook config client từ Google Drive.
  * Loads a client config workbook from Google Drive.
  */
 
@@ -10,14 +9,13 @@ import * as XLSX from 'xlsx';
 import { readStreamToBuffer } from '../utils/config-object.utils';
 
 /**
- * Tìm và tải file `{clientName}_config` từ folder Drive.
  * Finds and downloads the `{clientName}_config` file from Drive.
  *
- * @param drive - Client Drive v3 đã xác thực / Authenticated Drive v3 client
- * @param folderId - ID folder chứa config / Drive folder ID
- * @param clientName - Tên client (không kèm `_config`) / Client name without suffix
- * @returns Workbook XLSX và tên file gốc / Parsed workbook and source file name
- * @throws {HttpException} NOT_FOUND khi không tìm thấy file / When config file is missing
+ * @param drive - Authenticated Drive v3 client
+ * @param folderId - Drive folder ID
+ * @param clientName - Client name without suffix
+ * @returns Parsed workbook and source file name
+ * @throws {HttpException} NOT_FOUND when config file is missing
  */
 export async function loadClientConfigWorkbook(
   drive: drive_v3.Drive,
@@ -34,7 +32,7 @@ export async function loadClientConfigWorkbook(
 
   const files = searchRes.data.files;
   if (!files || files.length === 0) {
-    throw new HttpException(`Không tìm thấy file cho client: ${clientName}`, HttpStatus.NOT_FOUND);
+    throw new HttpException(`File not found for client: ${clientName}`, HttpStatus.NOT_FOUND);
   }
 
   const fileId = files[0].id;

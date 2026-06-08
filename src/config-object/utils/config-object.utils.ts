@@ -1,16 +1,14 @@
 /**
- * Hàm tiện ích dùng chung cho module Config Object.
  * Shared utility functions for the Config Object module.
  */
 
 import { Readable } from 'stream';
 
 /**
- * Chuyển chuỗi sang snake_case (camelCase, ký tự đặc biệt → `_`).
  * Converts a string to snake_case (handles camelCase and special characters).
  *
- * @param value - Chuỗi đầu vào / Input string
- * @returns Chuỗi snake_case / Snake_case result
+ * @param value - Input string
+ * @returns Snake_case result
  */
 export function toSnakeCase(value: string): string {
   return value
@@ -23,11 +21,10 @@ export function toSnakeCase(value: string): string {
 }
 
 /**
- * Parse giá trị boolean từ sheet (`Y`/`y` → `true`).
  * Parses a sheet cell value to boolean (`Y`/`y` → `true`).
  *
- * @param value - Giá trị ô hoặc boolean / Cell value or boolean
- * @returns `true` nếu `Y`/`y` hoặc boolean true / Whether value represents true
+ * @param value - Cell value or boolean
+ * @returns Whether value represents true
  */
 export function toBoolean(value: unknown): boolean {
   if (typeof value === 'boolean') {
@@ -38,11 +35,10 @@ export function toBoolean(value: unknown): boolean {
 }
 
 /**
- * Chuẩn hóa header row sang snake_case, dedup bằng suffix `_2`, `_3`.
  * Normalizes header row to snake_case with duplicate suffixes.
  *
- * @param headers - Mảng header thô / Raw header array
- * @returns Header snake_case duy nhất / Unique snake_case headers
+ * @param headers - Raw header array
+ * @returns Unique snake_case headers
  */
 export function normalizeHeaders(headers: unknown[]): string[] {
   const seen = new Map<string, number>();
@@ -57,23 +53,21 @@ export function normalizeHeaders(headers: unknown[]): string[] {
 }
 
 /**
- * Tìm tên sheet không phân biệt hoa thường.
  * Finds a sheet name case-insensitively.
  *
- * @param sheetNames - Danh sách sheet trong workbook / Workbook sheet names
- * @param targetSheetName - Tên sheet cần tìm / Target sheet name
- * @returns Tên sheet thực tế hoặc `undefined` / Actual sheet name or undefined
+ * @param sheetNames - Workbook sheet names
+ * @param targetSheetName - Target sheet name
+ * @returns Actual sheet name or undefined
  */
 export function findSheetName(sheetNames: string[], targetSheetName: string): string | undefined {
   return sheetNames.find((name) => name.toLowerCase() === targetSheetName.toLowerCase());
 }
 
 /**
- * Gom stream response từ Drive API thành Buffer.
  * Aggregates a Drive API response stream into a Buffer.
  *
- * @param stream - Readable stream từ Drive / Drive response stream
- * @returns Buffer đầy đủ / Complete buffer
+ * @param stream - Drive response stream
+ * @returns Complete buffer
  */
 export function readStreamToBuffer(stream: Readable): Promise<Buffer> {
   return new Promise((resolve, reject) => {

@@ -1,5 +1,4 @@
 /**
- * Validator Config Object — kiểm tra output fields và sheet mapping.
  * Config Object validator — checks output fields and sheet mapping.
  */
 
@@ -28,7 +27,6 @@ export type OutputColumnEntry =
   | { path: string; column: ComputingColumn };
 
 /**
- * Kiểm tra giá trị null/empty hoặc placeholder `—`/`-`.
  * Checks for null/empty values or placeholder `—`/`-`.
  */
 export function isEmptyValue(value: unknown): boolean {
@@ -41,7 +39,6 @@ export function isEmptyValue(value: unknown): boolean {
 }
 
 /**
- * Gom 4 nhóm cột thành danh sách phẳng kèm path để báo lỗi.
  * Flattens four column groups into a list with paths for error reporting.
  */
 export function flattenOutputColumns(config: ConfigObject): OutputColumnEntry[] {
@@ -77,24 +74,23 @@ function sheetExistsInWorkbook(availableSheets: string[], mappingSheet: string):
 }
 
 /**
- * Validate Config Object theo quy tắc output fields và sheet mapping.
  * Validates a Config Object against output field and sheet mapping rules.
  */
 export function validateConfigObject(config: ConfigObject): ValidationResult {
   const errors: ValidationError[] = [];
 
   if (isEmptyValue(config.config_name)) {
-    addError(errors, 'config_name', 'config_name không được để trống');
+    addError(errors, 'config_name', 'config_name must not be empty');
   }
 
   if (isEmptyValue(config.sheet_name)) {
-    addError(errors, 'sheet_name', 'sheet_name không được để trống');
+    addError(errors, 'sheet_name', 'sheet_name must not be empty');
   }
 
   const outputColumns = flattenOutputColumns(config);
 
   if (config.row_count <= 0 || outputColumns.length === 0) {
-    addError(errors, 'output_columns', 'Config phải có ít nhất một output column');
+    addError(errors, 'output_columns', 'Config must have at least one output column');
   }
 
   for (const { path, column } of outputColumns) {
@@ -104,16 +100,16 @@ export function validateConfigObject(config: ConfigObject): ValidationResult {
       addError(
         errors,
         `${path}.output_group`,
-        `output_group phải thuộc một trong: direct, mapping, label, computing (nhận: "${outputGroup}")`,
+        `output_group must be one of: direct, mapping, label, computing (got: "${outputGroup}")`,
       );
     }
 
     if (isEmptyValue(column.output_name)) {
-      addError(errors, `${path}.output_name`, 'output_name không được để trống');
+      addError(errors, `${path}.output_name`, 'output_name must not be empty');
     }
 
     if (isEmptyValue(column.output_field)) {
-      addError(errors, `${path}.output_field`, 'output_field không được để trống');
+      addError(errors, `${path}.output_field`, 'output_field must not be empty');
     }
 
     if (outputGroup === 'mapping' || outputGroup === 'label') {
@@ -121,13 +117,13 @@ export function validateConfigObject(config: ConfigObject): ValidationResult {
       const mappingSheet = String(mappingColumn.mapping_sheet ?? '').trim();
 
       if (isEmptyValue(mappingSheet)) {
-        addError(errors, `${path}.mapping_sheet`, 'mapping_sheet không được để trống');
+        addError(errors, `${path}.mapping_sheet`, 'mapping_sheet must not be empty');
       } else if (!sheetExistsInWorkbook(config.available_sheets, mappingSheet)) {
         const displayName = resolveMappingSheetDisplayName(mappingSheet);
         addError(
           errors,
           `${path}.mapping_sheet`,
-          `Thiếu sheet mapping: ${mappingSheet} (${displayName} không tồn tại trong workbook)`,
+          `Missing mapping sheet: ${mappingSheet} (${displayName} does not exist in workbook)`,
         );
       }
     }

@@ -1,27 +1,27 @@
 ---
 name: Split Config Validation API
-overview: "Tách validation ra khỏi endpoint build config object: `/api/config-object` chỉ build + download, `/api/mapping-lookup` giữ nguyên, và thêm module/controller riêng `GET /api/config-validation` trả JSON validation (422 khi lỗi, 200 khi hợp lệ). Validator đã có — chủ yếu refactor wiring và tách orchestration."
+overview: "Split validation out of the config object build endpoint: `/api/config-object` only builds + downloads, `/api/mapping-lookup` stays unchanged, and add a separate module/controller `GET /api/config-validation` returning JSON validation (422 on error, 200 when valid). Validator already exists — mainly refactor wiring and split orchestration."
 todos:
   - id: revert-config-object
-    content: "Revert ConfigObjectController/Service/Module: build-only, bỏ MappingLookup dependency và buildAndValidateConfigObject()"
+    content: "Revert ConfigObjectController/Service/Module: build-only, remove MappingLookup dependency and buildAndValidateConfigObject()"
     status: completed
   - id: export-config-service
-    content: Export ConfigObjectService từ ConfigObjectModule để module validation có thể inject
+    content: Export ConfigObjectService from ConfigObjectModule so the validation module can inject it
     status: completed
   - id: create-validation-module
-    content: "Tạo config-validation module: service (build + validate), controller GET /api/config-validation, wire vào AppModule"
+    content: "Create config-validation module: service (build + validate), controller GET /api/config-validation, wire into AppModule"
     status: completed
   - id: finish-validator-tests
-    content: Hoàn thiện validator spec + thêm smoke test cho ConfigValidationService/Controller
+    content: Complete validator spec + add smoke test for ConfigValidationService/Controller
     status: in_progress
 isProject: false
 ---
 
-# Tách Config Object và Config Validation thành API riêng
+# Split Config Object and Config Validation into Separate APIs
 
-## Bối cảnh
+## Context
 
-Plan cũ ([`.cursor/plans/config_object_validation_2cf206a5.plan.md`](.cursor/plans/config_object_validation_2cf206a5.plan.md)) đã **gộp** validation + mapping lookup vào `GET /api/config-object` qua `buildAndValidateConfigObject()`. Code hiện tại:
+The previous plan ([`.cursor/plans/config_object_validation_2cf206a5.plan.md`](.cursor/plans/config_object_validation_2cf206a5.plan.md)) **merged** validation + mapping lookup into `GET /api/config-object` via `buildAndValidateConfigObject()`. Current code:
 
 ```93:110:src/config-object/config-object.service.ts
 async buildAndValidateConfigObject(clientName: string): Promise<ConfigObjectBuildResult> {
@@ -40,11 +40,11 @@ const result = await this.configObjectService.buildAndValidateConfigObject(clien
 return res.download(result.file_path, result.file_name);
 ```
 
-**Mục tiêu mới:** 3 API độc lập, không gọi chéo ngầm.
+**New goal:** 3 independent APIs, no implicit cross-calls.
 
 ```mermaid
 flowchart LR
-  subgraph apis [3 API độc lập]
+  subgraph apis [3 independent APIs]
     CO["GET /api/config-object"]
     ML["GET /api/mapping-lookup"]
     CV["GET /api/config-validation"]
@@ -55,39 +55,39 @@ flowchart LR
   CV --> ValidateOnly["buildConfigObject() → validate → JSON response"]
 ```
 
-| API | Route | Hành vi | Response |
-|-----|-------|---------|----------|
-| Config Object | `GET /api/config-object?client_name=...` | Build từ Drive → ghi `exports/{client}_config_object.json` | HTTP 200 + file download |
-| Mapping Lookup | `GET /api/mapping-lookup?client_name=...` | Build mapping index (đã có) | HTTP 200 + file download |
-| Config Validation | `GET /api/config-validation?client_name=...` | Build config → validate output fields | JSON (422 nếu lỗi, 200 nếu hợp lệ) |
+| API | Route | Behavior | Response |
+|-----|-------|----------|----------|
+| Config Object | `GET /api/config-object?client_name=...` | Build from Drive → write `exports/{client}_config_object.json` | HTTP 200 + file download |
+| Mapping Lookup | `GET /api/mapping-lookup?client_name=...` | Build mapping index (existing) | HTTP 200 + file download |
+| Config Validation | `GET /api/config-validation?client_name=...` | Build config → validate output fields | JSON (422 on error, 200 when valid) |
 
-## Phần đã xong (giữ nguyên)
+## Already Done (Keep As-Is)
 
-Validator thuần đã implement tại [`src/config-object/validators/config-object.validator.ts`](src/config-object/validators/config-object.validator.ts):
+Pure validator implemented at [`src/config-object/validators/config-object.validator.ts`](src/config-object/validators/config-object.validator.ts):
 - `flattenOutputColumns()`, `isEmptyValue()`, `validateConfigObject()`
-- Unit tests tại [`src/config-object/validators/config-object.validator.spec.ts`](src/config-object/validators/config-object.validator.spec.ts)
+- Unit tests at [`src/config-object/validators/config-object.validator.spec.ts`](src/config-object/validators/config-object.validator.spec.ts)
 
-Types tại [`src/config-object/types/validation.types.ts`](src/config-object/types/validation.types.ts) — dùng `ConfigValidationResponse` cho response API mới.
+Types at [`src/config-object/types/validation.types.ts`](src/config-object/types/validation.types.ts) — use `ConfigValidationResponse` for the new API response.
 
-## Thay đổi cần làm
+## Changes Required
 
-### 1. Revert `/api/config-object` về build-only
+### 1. Revert `/api/config-object` to Build-Only
 
 **[`src/config-object/config-object.controller.ts`](src/config-object/config-object.controller.ts)**
-- Gọi lại `buildConfigObject()` thay vì `buildAndValidateConfigObject()`
-- Cập nhật JSDoc: endpoint chỉ build + download, không validate
+- Call `buildConfigObject()` again instead of `buildAndValidateConfigObject()`
+- Update JSDoc: endpoint only builds + downloads, does not validate
 
 **[`src/config-object/config-object.service.ts`](src/config-object/config-object.service.ts)**
-- Xóa method `buildAndValidateConfigObject()`
-- Xóa inject `MappingLookupService` và import liên quan
-- Xóa import `validateConfigObject` (validation chuyển sang module mới)
+- Remove method `buildAndValidateConfigObject()`
+- Remove inject `MappingLookupService` and related imports
+- Remove import `validateConfigObject` (validation moves to new module)
 
 **[`src/config-object/config-object.module.ts`](src/config-object/config-object.module.ts)**
-- Xóa `imports: [MappingLookupModule]` — config-object không còn phụ thuộc mapping-lookup
+- Remove `imports: [MappingLookupModule]` — config-object no longer depends on mapping-lookup
 
-### 2. Tạo module Config Validation riêng
+### 2. Create Separate Config Validation Module
 
-Cấu trúc mới:
+New structure:
 
 ```
 src/config-validation/
@@ -124,28 +124,28 @@ async validateClientConfig(clientName: string): Promise<ConfigValidationResponse
 }
 ```
 
-- Inject `ConfigObjectService` (reuse build pipeline, không duplicate Drive/parse logic)
-- Import `validateConfigObject` từ [`src/config-object/validators/config-object.validator.ts`](src/config-object/validators/config-object.validator.ts)
+- Inject `ConfigObjectService` (reuse build pipeline, do not duplicate Drive/parse logic)
+- Import `validateConfigObject` from [`src/config-object/validators/config-object.validator.ts`](src/config-object/validators/config-object.validator.ts)
 
 **[`src/config-validation/config-validation.controller.ts`](src/config-validation/config-validation.controller.ts)**
 
 - Route: `@Controller('api/config-validation')`
-- `GET ?client_name=...` → gọi service → trả JSON (không `res.download`)
-- `BadRequestException` khi thiếu `client_name` (giống pattern các controller khác)
+- `GET ?client_name=...` → call service → return JSON (not `res.download`)
+- `BadRequestException` when `client_name` is missing (same pattern as other controllers)
 
 **[`src/config-validation/config-validation.module.ts`](src/config-validation/config-validation.module.ts)**
 
-- `imports: [ConfigObjectModule]` — cần export `ConfigObjectService` từ config-object module
+- `imports: [ConfigObjectModule]` — need to export `ConfigObjectService` from config-object module
 - `controllers: [ConfigValidationController]`
 - `providers: [ConfigValidationService]`
 
-**[`src/config-object/config-object.module.ts`](src/config-object/config-object.module.ts)** — thêm `exports: [ConfigObjectService]`
+**[`src/config-object/config-object.module.ts`](src/config-object/config-object.module.ts)** — add `exports: [ConfigObjectService]`
 
 **[`src/app.module.ts`](src/app.module.ts)** — import `ConfigValidationModule`
 
-### 3. Response mẫu Config Validation
+### 3. Sample Config Validation Response
 
-**Lỗi (422):**
+**Error (422):**
 
 ```json
 {
@@ -163,7 +163,7 @@ async validateClientConfig(clientName: string): Promise<ConfigValidationResponse
 }
 ```
 
-**Hợp lệ (200):**
+**Valid (200):**
 
 ```json
 {
@@ -184,15 +184,15 @@ async validateClientConfig(clientName: string): Promise<ConfigValidationResponse
 }
 ```
 
-Quy tắc validation **không đổi** (chỉ output fields, không source) — xem plan cũ mục "Quy tắc validation".
+Validation rules **unchanged** (output fields only, not source) — see previous plan section "Validation rules".
 
 ### 4. Tests
 
-- **Giữ nguyên** [`config-object.validator.spec.ts`](src/config-object/validators/config-object.validator.spec.ts) — đánh dấu todo `add-tests` là completed
-- **Thêm** smoke test cho `ConfigValidationService` / `ConfigValidationController` (mock `ConfigObjectService`, assert 422 vs 200 response shape)
-- Không cần e2e Drive trong scope này
+- **Keep** [`config-object.validator.spec.ts`](src/config-object/validators/config-object.validator.spec.ts) — mark todo `add-tests` as completed
+- **Add** smoke test for `ConfigValidationService` / `ConfigValidationController` (mock `ConfigObjectService`, assert 422 vs 200 response shape)
+- No e2e Drive test in this scope
 
-## Luồng client đề xuất (sau khi tách)
+## Recommended Client Flow (After Split)
 
 ```mermaid
 sequenceDiagram
@@ -213,11 +213,11 @@ sequenceDiagram
   end
 ```
 
-Client tự quyết định thứ tự gọi; server **không** tự trigger mapping lookup khi build hoặc validate.
+Client decides call order; server **does not** automatically trigger mapping lookup when building or validating.
 
-## Phạm vi ngoài
+## Out of Scope
 
-- Job Tracker / async `jobId` trong `ConfigValidationResponse`
-- Warning snake_case cho `output_field`
+- Job Tracker / async `jobId` in `ConfigValidationResponse`
+- Warning snake_case for `output_field`
 - Validate `source_field` / `mapping_field`
-- E2E test với Google Drive thật
+- E2E test with real Google Drive

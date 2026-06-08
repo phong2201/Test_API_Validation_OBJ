@@ -1,5 +1,4 @@
 /**
- * Builder index mapping lookup từ raw sheet rows.
  * Builds indexed mapping lookups from raw sheet rows.
  */
 
@@ -13,7 +12,6 @@ const SHEET_KEY_MAP: Record<string, string> = {
 };
 
 /**
- * Parse target_value: numeric string → number, còn lại giữ string.
  * Parses target_value to number when numeric, otherwise string.
  */
 export function parseTargetValue(value: unknown): string | number {
@@ -29,7 +27,6 @@ export function parseTargetValue(value: unknown): string | number {
 }
 
 /**
- * Build index model_mapping keyed by model_id.
  * Builds model_mapping index keyed by model_id.
  */
 export function buildModelMappingIndex(rows: unknown[]): Record<string, Record<string, unknown>> {
@@ -56,7 +53,6 @@ export function buildModelMappingIndex(rows: unknown[]): Record<string, Record<s
 }
 
 /**
- * Build index shop_mapping keyed by shop_id.
  * Builds shop_mapping index keyed by shop_id.
  */
 export function buildShopMappingIndex(rows: unknown[]): Record<string, Record<string, unknown>> {
@@ -83,7 +79,6 @@ export function buildShopMappingIndex(rows: unknown[]): Record<string, Record<st
 }
 
 /**
- * Build index label_config keyed by label_id, merge nhiều target_field.
  * Builds label_config index keyed by label_id, merging multiple target_fields.
  */
 export function buildLabelConfigIndex(rows: unknown[]): Record<string, Record<string, unknown>> {
@@ -112,10 +107,9 @@ function resolveSheetKey(sheetName: string): string | null {
 }
 
 /**
- * Gom raw sheets thành mappingLookups index.
  * Assembles raw sheets into mappingLookups indexes.
  *
- * @param rawSheets - Rows keyed by actual sheet name / Rows keyed by sheet name
+ * @param rawSheets - Rows keyed by sheet name
  * @returns Index keyed by model_mapping, shop_mapping, label_config
  */
 export function buildMappingLookups(rawSheets: RawSheetRows): MappingLookupsBySheet {

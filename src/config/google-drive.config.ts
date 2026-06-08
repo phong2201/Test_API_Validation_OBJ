@@ -1,27 +1,24 @@
 /**
- * Cấu hình xác thực Google Drive API qua biến môi trường.
  * Google Drive API authentication via environment variables.
  *
- * Biến bắt buộc / Required env vars:
+ * Required env vars:
  * - `GOOGLE_CLIENT_EMAIL` — email service account
- * - `GOOGLE_PRIVATE_KEY` — PEM private key (hỗ trợ `\n` literal / supports literal `\n`)
- * - `DRIVE_FOLDER_ID` — ID folder Drive chứa file `*_config`
+ * - `GOOGLE_PRIVATE_KEY` — PEM private key (supports literal `\n`)
+ * - `DRIVE_FOLDER_ID` — Drive folder ID containing `*_config` files
  */
 
 import { google, drive_v3 } from 'googleapis';
 
-/** Scope JWT readonly cho Drive API. / JWT readonly scope for Drive API. */
+/** JWT readonly scope for Drive API. */
 const DRIVE_READONLY_SCOPE = 'https://www.googleapis.com/auth/drive.readonly';
 
 /**
- * Chuẩn hóa private key từ env (escape `\n`, trim quotes).
  * Normalizes a private key from env (unescapes `\n`, trims quotes).
  *
- * Hỗ trợ format: local `.env` với `"..."`, Docker/K8s/CI một dòng với `\n`.
  * Supports: quoted `.env` values and single-line `\n`-escaped keys in Docker/K8s/CI.
  *
- * @param raw - Giá trị thô từ `GOOGLE_PRIVATE_KEY` / Raw env value
- * @returns PEM key hoặc `undefined` / PEM key or undefined
+ * @param raw - Raw env value from `GOOGLE_PRIVATE_KEY`
+ * @returns PEM key or undefined
  */
 function normalizePrivateKey(raw: string | undefined): string | undefined {
   if (!raw) {
@@ -35,11 +32,10 @@ function normalizePrivateKey(raw: string | undefined): string | undefined {
 }
 
 /**
- * Tạo client Google Drive v3 đã xác thực qua Service Account.
  * Creates an authenticated Google Drive v3 client via Service Account.
  *
- * @returns Client Drive v3 / Authenticated Drive v3 client
- * @throws {Error} Khi thiếu `GOOGLE_CLIENT_EMAIL` hoặc `GOOGLE_PRIVATE_KEY` / When env vars are missing
+ * @returns Authenticated Drive v3 client
+ * @throws {Error} When env vars are missing
  *
  * @example
  * // .env
@@ -54,7 +50,7 @@ export function getGoogleDriveClient(): drive_v3.Drive {
 
   if (!clientEmail || !privateKey) {
     throw new Error(
-      'Thiếu GOOGLE_CLIENT_EMAIL hoặc GOOGLE_PRIVATE_KEY. Kiểm tra file .env.',
+      'Missing GOOGLE_CLIENT_EMAIL or GOOGLE_PRIVATE_KEY. Check your .env file.',
     );
   }
 
@@ -67,16 +63,15 @@ export function getGoogleDriveClient(): drive_v3.Drive {
 }
 
 /**
- * Lấy ID folder Drive chứa file config client.
  * Returns the Drive folder ID that holds client config files.
  *
- * @returns Folder ID từ `DRIVE_FOLDER_ID` / Folder ID from env
- * @throws {Error} Khi thiếu `DRIVE_FOLDER_ID` / When env var is missing
+ * @returns Folder ID from env
+ * @throws {Error} When env var is missing
  */
 export function getDriveFolderId(): string {
   const folderId = process.env.DRIVE_FOLDER_ID;
   if (!folderId) {
-    throw new Error('Thiếu DRIVE_FOLDER_ID. Kiểm tra file .env.');
+    throw new Error('Missing DRIVE_FOLDER_ID. Check your .env file.');
   }
   return folderId;
 }

@@ -1,5 +1,4 @@
 /**
- * NestJS module build execution plan (config object) từ sheet Overview.
  * NestJS module for building the config object execution plan from Overview sheet.
  *
  * Providers: `ConfigObjectService`
