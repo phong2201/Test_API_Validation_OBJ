@@ -1,0 +1,412 @@
+{
+  "config_name": "danone_config",
+  "sheet_name": "Overview",
+  "row_count": 38,
+  "direct_columns": [
+    {
+      "order": 1,
+      "output_name": "Product ID",
+      "output_field": "product_id",
+      "output_group": "direct",
+      "source_field": "product_item_id",
+      "is_group_by": true
+    },
+    {
+      "order": 2,
+      "output_name": "Date",
+      "output_field": "date",
+      "output_group": "direct",
+      "source_field": "shard",
+      "is_group_by": true,
+      "transform": "format_month"
+    },
+    {
+      "order": 3,
+      "output_name": "Country",
+      "output_field": "country",
+      "output_group": "direct",
+      "source_field": "—",
+      "is_group_by": true,
+      "mapping_table": "collection_map",
+      "mapping_field": "—"
+    },
+    {
+      "order": 4,
+      "output_name": "Retailer",
+      "output_field": "retailer",
+      "output_group": "direct",
+      "source_field": "source_id",
+      "is_group_by": true
+    },
+    {
+      "order": 5,
+      "output_name": "Seller Type",
+      "output_field": "seller_type",
+      "output_group": "direct",
+      "source_field": "shop_type",
+      "is_group_by": true
+    },
+    {
+      "order": 6,
+      "output_name": "Seller Name",
+      "output_field": "seller_name",
+      "output_group": "direct",
+      "source_field": "shop_name",
+      "is_group_by": false,
+      "mapping_table": "shops",
+      "mapping_field": "shop_name"
+    },
+    {
+      "order": 7,
+      "output_name": "Shop ID",
+      "output_field": "shop_id",
+      "output_group": "direct",
+      "source_field": "shop_id",
+      "is_group_by": true,
+      "mapping_table": "shops",
+      "mapping_field": "shop_id"
+    },
+    {
+      "order": 8,
+      "output_name": "industry_id",
+      "output_field": "industry_id",
+      "output_group": "direct",
+      "source_field": "industry_id",
+      "is_group_by": true
+    },
+    {
+      "order": 9,
+      "output_name": "model_id",
+      "output_field": "model_id",
+      "output_group": "direct",
+      "source_field": "model_id",
+      "is_group_by": true
+    },
+    {
+      "order": 10,
+      "output_name": "model_name",
+      "output_field": "model_name",
+      "output_group": "direct",
+      "source_field": "display_name",
+      "is_group_by": false,
+      "mapping_table": "models",
+      "mapping_field": "display_name"
+    },
+    {
+      "order": 11,
+      "output_name": "brand_id",
+      "output_field": "brand_id",
+      "output_group": "direct",
+      "source_field": "brand_id",
+      "is_group_by": true
+    },
+    {
+      "order": 12,
+      "output_name": "Product Title",
+      "output_field": "product_title",
+      "output_group": "direct",
+      "source_field": "title",
+      "is_group_by": false
+    },
+    {
+      "order": 13,
+      "output_name": "Product URL",
+      "output_field": "product_url",
+      "output_group": "direct",
+      "source_field": "link",
+      "is_group_by": false,
+      "mapping_table": "product_items",
+      "mapping_field": "link"
+    },
+    {
+      "order": 14,
+      "output_name": "Items Sold",
+      "output_field": "items_sold",
+      "output_group": "direct",
+      "source_field": "sold",
+      "is_group_by": false
+    },
+    {
+      "order": 15,
+      "output_name": "Original ASP LC",
+      "output_field": "original_asp_lc",
+      "output_group": "direct",
+      "source_field": "avg_price",
+      "is_group_by": false
+    },
+    {
+      "order": 16,
+      "output_name": "ASP LC",
+      "output_field": "asp_lc",
+      "output_group": "direct",
+      "source_field": "avg_sell_price",
+      "is_group_by": false
+    },
+    {
+      "order": 17,
+      "output_name": "Revenue LC",
+      "output_field": "revenue_lc",
+      "output_group": "direct",
+      "source_field": "gmv",
+      "is_group_by": false
+    }
+  ],
+  "mapping_columns": [
+    {
+      "order": 18,
+      "output_name": "Category",
+      "output_field": "category",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Category",
+      "is_group_by": true
+    },
+    {
+      "order": 19,
+      "output_name": "Sub Category",
+      "output_field": "sub_category",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Sub Category",
+      "is_group_by": true
+    },
+    {
+      "order": 20,
+      "output_name": "Manufacturer",
+      "output_field": "manufacturer",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Manufacturer",
+      "is_group_by": true
+    },
+    {
+      "order": 21,
+      "output_name": "Brand",
+      "output_field": "brand",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Brand",
+      "is_group_by": true
+    },
+    {
+      "order": 22,
+      "output_name": "Sub Brand",
+      "output_field": "sub_brand",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Sub Brand",
+      "is_group_by": true
+    },
+    {
+      "order": 23,
+      "output_name": "Stage Macro",
+      "output_field": "stage_macro",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Stage Macro",
+      "is_group_by": true
+    },
+    {
+      "order": 24,
+      "output_name": "Stage Micro",
+      "output_field": "stage_micro",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Stage Micro",
+      "is_group_by": true
+    },
+    {
+      "order": 25,
+      "output_name": "OS/BnC/Mart/Marketplace",
+      "output_field": "os_bn_c_mart_marketplace",
+      "output_group": "mapping",
+      "source_field": "shop_id",
+      "mapping_sheet": "shop_mapping",
+      "mapping_field": "shop_group",
+      "is_group_by": true
+    },
+    {
+      "order": 26,
+      "output_name": "Price Tier",
+      "output_field": "price_tier",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Price Tier",
+      "is_group_by": true
+    },
+    {
+      "order": 27,
+      "output_name": "Price Tier Group",
+      "output_field": "price_tier_group",
+      "output_group": "mapping",
+      "source_field": "model_id",
+      "mapping_sheet": "model_mapping",
+      "mapping_field": "Price Tier Group",
+      "is_group_by": true
+    }
+  ],
+  "label_columns": [
+    {
+      "order": 28,
+      "output_name": "Powder vs Liquid",
+      "output_field": "powder_vs_liquid",
+      "output_group": "label",
+      "source_field": "labels",
+      "mapping_sheet": "label_config",
+      "mapping_field": "Powder_Liquid",
+      "is_group_by": true
+    },
+    {
+      "order": 29,
+      "output_name": "Organic Unit Volumn",
+      "output_field": "organic_unit_volumn",
+      "output_group": "label",
+      "source_field": "labels",
+      "mapping_sheet": "label_config",
+      "mapping_field": "base_size",
+      "is_group_by": true
+    },
+    {
+      "order": 30,
+      "output_name": "Pack Count",
+      "output_field": "pack_count",
+      "output_group": "label",
+      "source_field": "labels",
+      "mapping_sheet": "label_config",
+      "mapping_field": "pack_size",
+      "is_group_by": true
+    }
+  ],
+  "computing_columns": [
+    {
+      "order": 31,
+      "output_name": "Unit Volumn",
+      "output_field": "unit_volumn",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "base_size",
+          "industry_id"
+        ],
+        "formula": "industry_id=2 → = base_size; industry_id=31 → = base_size / 1.036"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 32,
+      "output_name": "Total Volumn",
+      "output_field": "total_volumn",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "base_size",
+          "pack_size"
+        ],
+        "formula": "base_size * pack_size"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 33,
+      "output_name": "Volumn Sales",
+      "output_field": "volumn_sales",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "base_size",
+          "pack_size",
+          "sold"
+        ],
+        "formula": "base_size * pack_size * sold"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 34,
+      "output_name": "Pack Sales",
+      "output_field": "pack_sales",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "pack_size",
+          "sold"
+        ],
+        "formula": "pack_size * sold"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 35,
+      "output_name": "Original ASP EUR",
+      "output_field": "original_asp_eur",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "avg_price"
+        ],
+        "formula": "avg_price / 30560"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 36,
+      "output_name": "ASP EUR",
+      "output_field": "asp_eur",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "avg_sell_price"
+        ],
+        "formula": "avg_sell_price / 30560"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 37,
+      "output_name": "Revenue EUR",
+      "output_field": "revenue_eur",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "gmv"
+        ],
+        "formula": "gmv / 30560"
+      },
+      "is_group_by": false
+    },
+    {
+      "order": 38,
+      "output_name": "API",
+      "output_field": "api",
+      "output_group": "computing",
+      "formula_params": {
+        "fields": [
+          "base_size",
+          "gmv",
+          "pack_size",
+          "sold"
+        ],
+        "formula": "[gmv / (base_size * pack_size * sold] * 1000"
+      },
+      "is_group_by": false
+    }
+  ],
+  "available_sheets": [
+    "Overview",
+    "Model_Mapping",
+    "Shop_Mapping",
+    "Label_Config",
+    "Direct_Column",
+    "Unified_Index",
+    "Final_Mapping",
+    "Computing"
+  ]
+}
