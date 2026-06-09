@@ -7,6 +7,7 @@ import { buildConfigObject } from './builders/config-object.builder';
 import { loadClientConfigWorkbook } from './loaders/config-workbook.loader';
 import { parseSheetToSnakeCaseRows } from './parsers/config-object-sheet.parser';
 import { ConfigObjectBuildResult } from './types/config-object.types';
+import { deriveClientSlug, resolveConfigCode } from './utils/config-code.utils';
 import { findSheetName } from './utils/config-object.utils';
 
 /**
@@ -28,19 +29,22 @@ export class ConfigObjectService {
   }
 
   /**
-   * Creates `{clientName}_config_object.json` from the Overview sheet on Drive.
+   * Creates `{clientSlug}_config_object.json` from the Overview sheet on Drive.
    *
-   * @param clientName - Client name without suffix
+   * @param configCodeOrClientName - Full config code (`mithacare_config`) or client slug (`danone`)
    * @returns File metadata and config object payload
    * @throws {HttpException} NOT_FOUND when file or sheet is missing
    * @throws {HttpException} INTERNAL_SERVER_ERROR on Drive API errors
    */
-  async buildConfigObject(clientName: string): Promise<ConfigObjectBuildResult> {
+  async buildConfigObject(configCodeOrClientName: string): Promise<ConfigObjectBuildResult> {
+    const configCode = resolveConfigCode(configCodeOrClientName);
+    const clientSlug = deriveClientSlug(configCode);
+
     try {
       const { workbook, configFileName } = await loadClientConfigWorkbook(
         this.drive,
         this.folderId,
-        clientName,
+        configCode,
       );
 
       const overviewSheetName = findSheetName(workbook.SheetNames, 'Overview');
@@ -59,7 +63,7 @@ export class ConfigObjectService {
       const exportsDir = path.join(process.cwd(), 'exports');
       await fs.mkdir(exportsDir, { recursive: true });
 
-      const fileName = `${clientName}_config_object.json`;
+      const fileName = `${clientSlug}_config_object.json`;
       const filePath = path.join(exportsDir, fileName);
       await fs.writeFile(filePath, JSON.stringify(payload, null, 2), 'utf-8');
 

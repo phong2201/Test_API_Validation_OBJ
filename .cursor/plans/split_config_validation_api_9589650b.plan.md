@@ -1,6 +1,6 @@
 ---
 name: Split Config Validation API
-overview: "Split validation out of the config object build endpoint: `/api/config-object` only builds + downloads, `/api/mapping-lookup` stays unchanged, and add a separate module/controller `GET /api/config-validation` returning JSON validation (422 on error, 200 when valid). Validator already exists — mainly refactor wiring and split orchestration."
+overview: "Align với ECA Export Template API: `GET eca/export-template/validate-config?config=` (JSON message/error_messages) và `POST eca/export-template/export` (job_id). Giữ `/api/config-object` và `/api/mapping-lookup` cho build artifacts; validation expose qua module `export-template` thay `/api/config-validation`."
 todos:
   - id: revert-config-object
     content: "Revert ConfigObjectController/Service/Module: build-only, remove MappingLookup dependency and buildAndValidateConfigObject()"
@@ -11,8 +11,14 @@ todos:
   - id: create-validation-module
     content: "Create config-validation module: service (build + validate), controller GET /api/config-validation, wire into AppModule"
     status: completed
+  - id: align-eca-routes
+    content: "Tạo export-template module với GET validate-config theo contract ECA"
+    status: completed
+  - id: implement-export-job
+    content: "POST eca/export-template/export + JobService trả job_id"
+    status: completed
   - id: finish-validator-tests
-    content: Complete validator spec + add smoke test for ConfigValidationService/Controller
+    content: Complete validator spec + add smoke test for export-template validate/export
     status: in_progress
 isProject: false
 ---
@@ -40,26 +46,67 @@ const result = await this.configObjectService.buildAndValidateConfigObject(clien
 return res.download(result.file_path, result.file_name);
 ```
 
-**New goal:** 3 independent APIs, no implicit cross-calls.
+**Current goal:** ECA Export Template APIs + dev build endpoints.
+
+## ECA Export Template API Overview
+
+### 1. Validate Config
+
+| | |
+|---|---|
+| **Endpoint** | `GET eca/export-template/validate-config?config=<config_code>` |
+| **Method** | GET |
+| **Usage** | Kiểm tra một template cụ thể có hợp lệ hay không |
+| **Param** | `config` — tên file config trên Drive (vd. `mithacare_config`) |
+
+**Success (200):** `{ "message": "Configuration is valid!" }`
+
+**Failed (422):** `{ "error_messages": ["Source Field of Category is required"] }`
+
+### 2. Export Template Config
+
+| | |
+|---|---|
+| **Endpoint** | `POST eca/export-template/export` |
+| **Method** | POST |
+| **Usage** | Gửi yêu cầu xuất data theo template config |
+
+**Request body:**
+```json
+{
+  "config_code": "mithacare_config",
+  "filters": ["labels:9272 AND labels:10981 AND industry_id:(2 31 65)", "-abnormal:1"],
+  "emails": ["tanvd@younetgroup.com"],
+  "collection": ["product_item_weekly"],
+  "shards": ["202601"]
+}
+```
+
+**Response (200):** `{ "job_id": 17517 }`
 
 ```mermaid
 flowchart LR
-  subgraph apis [3 independent APIs]
+  subgraph eca [ECA APIs]
+    VC["GET eca/export-template/validate-config"]
+    EX["POST eca/export-template/export"]
+  end
+  subgraph dev [Dev build APIs]
     CO["GET /api/config-object"]
     ML["GET /api/mapping-lookup"]
-    CV["GET /api/config-validation"]
   end
 
-  CO --> BuildOnly["buildConfigObject() → download JSON"]
-  ML --> LookupOnly["getMappingLookup() → download JSON"]
-  CV --> ValidateOnly["buildConfigObject() → validate → JSON response"]
+  VC --> ValidateOnly["buildConfigObject → validate → ECA JSON"]
+  EX --> ExportJob["validate → build → mapping lookup → job_id"]
+  CO --> BuildOnly["buildConfigObject → download JSON"]
+  ML --> LookupOnly["getMappingLookup → download JSON"]
 ```
 
 | API | Route | Behavior | Response |
 |-----|-------|----------|----------|
-| Config Object | `GET /api/config-object?client_name=...` | Build from Drive → write `exports/{client}_config_object.json` | HTTP 200 + file download |
-| Mapping Lookup | `GET /api/mapping-lookup?client_name=...` | Build mapping index (existing) | HTTP 200 + file download |
-| Config Validation | `GET /api/config-validation?client_name=...` | Build config → validate output fields | JSON (422 on error, 200 when valid) |
+| Validate Config | `GET eca/export-template/validate-config?config=...` | Build → validate output fields | ECA JSON (422 `error_messages`, 200 `message`) |
+| Export Template | `POST eca/export-template/export` | Validate → build artifacts → submit job | `{ job_id }` |
+| Config Object (dev) | `GET /api/config-object?client_name=...` | Build from Drive → write `exports/{client}_config_object.json` | HTTP 200 + file download |
+| Mapping Lookup (dev) | `GET /api/mapping-lookup?client_name=...` | Build mapping index | HTTP 200 + file download |
 
 ## Already Done (Keep As-Is)
 
@@ -192,28 +239,25 @@ Validation rules **unchanged** (output fields only, not source) — see previous
 - **Add** smoke test for `ConfigValidationService` / `ConfigValidationController` (mock `ConfigObjectService`, assert 422 vs 200 response shape)
 - No e2e Drive test in this scope
 
-## Recommended Client Flow (After Split)
+## Recommended Client Flow (ECA)
 
 ```mermaid
 sequenceDiagram
   participant Client
-  participant Validate as /api/config-validation
-  participant Build as /api/config-object
-  participant Lookup as /api/mapping-lookup
+  participant Validate as GET_validate-config
+  participant Export as POST_export
 
-  Client->>Validate: GET ?client_name=danone
+  Client->>Validate: config=mithacare_config
   alt invalid
-    Validate-->>Client: 422 JSON errors
+    Validate-->>Client: 422 error_messages
   else valid
-    Validate-->>Client: 200 JSON ok
-    Client->>Build: GET ?client_name=danone
-    Build-->>Client: download config_object.json
-    Client->>Lookup: GET ?client_name=danone
-    Lookup-->>Client: download mapping_lookup.json
+    Validate-->>Client: 200 message
+    Client->>Export: config_code + filters + emails + collection + shards
+    Export-->>Client: job_id
   end
 ```
 
-Client decides call order; server **does not** automatically trigger mapping lookup when building or validating.
+Export flow builds config object + mapping lookup internally before returning `job_id`.
 
 ## Out of Scope
 

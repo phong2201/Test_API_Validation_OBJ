@@ -27575,6 +27575,719 @@
         "manufacturer": "GLICO GROUP"
       }
     },
+    "shop_mapping": {
+      "lazada!134120": {
+        "shop_group": "OS"
+      },
+      "lazada!1362415": {
+        "shop_group": "OS"
+      },
+      "lazada!145042": {
+        "shop_group": "OS"
+      },
+      "lazada!1528565": {
+        "shop_group": "OS"
+      },
+      "lazada!1537933": {
+        "shop_group": "OS"
+      },
+      "lazada!1699751": {
+        "shop_group": "OS"
+      },
+      "lazada!1835106": {
+        "shop_group": "OS"
+      },
+      "lazada!1878997": {
+        "shop_group": "OS"
+      },
+      "lazada!1895208": {
+        "shop_group": "OS"
+      },
+      "lazada!1904781": {
+        "shop_group": "OS"
+      },
+      "lazada!2177497": {
+        "shop_group": "OS"
+      },
+      "lazada!2295942": {
+        "shop_group": "OS"
+      },
+      "lazada!2304919": {
+        "shop_group": "OS"
+      },
+      "lazada!2477875": {
+        "shop_group": "BnC"
+      },
+      "lazada!2573161": {
+        "shop_group": "OS"
+      },
+      "lazada!2608522": {
+        "shop_group": "BnC"
+      },
+      "lazada!262582": {
+        "shop_group": "Mart"
+      },
+      "lazada!2656922": {
+        "shop_group": "OS"
+      },
+      "lazada!273010": {
+        "shop_group": "Mart"
+      },
+      "lazada!2787293": {
+        "shop_group": "OS"
+      },
+      "lazada!2787694": {
+        "shop_group": "OS"
+      },
+      "lazada!294116": {
+        "shop_group": "OS"
+      },
+      "lazada!2955446": {
+        "shop_group": "OS"
+      },
+      "lazada!3042912": {
+        "shop_group": "BnC"
+      },
+      "lazada!3285997": {
+        "shop_group": "OS"
+      },
+      "lazada!3330747": {
+        "shop_group": "OS"
+      },
+      "lazada!337": {
+        "shop_group": "OS"
+      },
+      "lazada!3391542": {
+        "shop_group": "OS"
+      },
+      "lazada!3477021": {
+        "shop_group": "OS"
+      },
+      "lazada!3526850": {
+        "shop_group": "BnC"
+      },
+      "lazada!3531216": {
+        "shop_group": "OS"
+      },
+      "lazada!3535304": {
+        "shop_group": "OS"
+      },
+      "lazada!3601616": {
+        "shop_group": "OS"
+      },
+      "lazada!3653107": {
+        "shop_group": "OS"
+      },
+      "lazada!3681639": {
+        "shop_group": "OS"
+      },
+      "lazada!3712494": {
+        "shop_group": "BnC"
+      },
+      "lazada!398007": {
+        "shop_group": "OS"
+      },
+      "lazada!4284767": {
+        "shop_group": "OS"
+      },
+      "lazada!4293632": {
+        "shop_group": "OS"
+      },
+      "lazada!4345816": {
+        "shop_group": "OS"
+      },
+      "lazada!4661682": {
+        "shop_group": "OS"
+      },
+      "lazada!4720246": {
+        "shop_group": "BnC"
+      },
+      "lazada!4825818": {
+        "shop_group": "BnC"
+      },
+      "lazada!4838": {
+        "shop_group": "OS"
+      },
+      "lazada!4901": {
+        "shop_group": "OS"
+      },
+      "lazada!4958525": {
+        "shop_group": "BnC"
+      },
+      "lazada!4980583": {
+        "shop_group": "OS"
+      },
+      "lazada!4991627": {
+        "shop_group": "BnC"
+      },
+      "lazada!5002880": {
+        "shop_group": "OS"
+      },
+      "lazada!5035526": {
+        "shop_group": "OS"
+      },
+      "lazada!646462": {
+        "shop_group": "OS"
+      },
+      "lazada!7021": {
+        "shop_group": "BnC"
+      },
+      "lazada!7717": {
+        "shop_group": "OS"
+      },
+      "lazada!8109": {
+        "shop_group": "OS"
+      },
+      "shopee!1003157806": {
+        "shop_group": "OS"
+      },
+      "shopee!1003520228": {
+        "shop_group": "OS"
+      },
+      "shopee!1037634893": {
+        "shop_group": "OS"
+      },
+      "shopee!1053575846": {
+        "shop_group": "BnC"
+      },
+      "shopee!1078625232": {
+        "shop_group": "BnC"
+      },
+      "shopee!108058401": {
+        "shop_group": "OS"
+      },
+      "shopee!1100736364": {
+        "shop_group": "BnC"
+      },
+      "shopee!1125644998": {
+        "shop_group": "OS"
+      },
+      "shopee!1134146372": {
+        "shop_group": "OS"
+      },
+      "shopee!1135617481": {
+        "shop_group": "OS"
+      },
+      "shopee!1145316676": {
+        "shop_group": "OS"
+      },
+      "shopee!1149036809": {
+        "shop_group": "OS"
+      },
+      "shopee!1155271355": {
+        "shop_group": "OS"
+      },
+      "shopee!1156126458": {
+        "shop_group": "OS"
+      },
+      "shopee!1159859622": {
+        "shop_group": "BnC"
+      },
+      "shopee!1162075185": {
+        "shop_group": "OS"
+      },
+      "shopee!1166765303": {
+        "shop_group": "OS"
+      },
+      "shopee!117023612": {
+        "shop_group": "BnC"
+      },
+      "shopee!1196724141": {
+        "shop_group": "OS"
+      },
+      "shopee!1210278496": {
+        "shop_group": "OS"
+      },
+      "shopee!1215055921": {
+        "shop_group": "OS"
+      },
+      "shopee!1220710046": {
+        "shop_group": "OS"
+      },
+      "shopee!1224899552": {
+        "shop_group": "OS"
+      },
+      "shopee!1230386209": {
+        "shop_group": "OS"
+      },
+      "shopee!1241781221": {
+        "shop_group": "BnC"
+      },
+      "shopee!1264285994": {
+        "shop_group": "BnC"
+      },
+      "shopee!1267389907": {
+        "shop_group": "OS"
+      },
+      "shopee!1268118718": {
+        "shop_group": "OS"
+      },
+      "shopee!127691603": {
+        "shop_group": "OS"
+      },
+      "shopee!1283953101": {
+        "shop_group": "OS"
+      },
+      "shopee!1296879063": {
+        "shop_group": "BnC"
+      },
+      "shopee!1304741515": {
+        "shop_group": "BnC"
+      },
+      "shopee!1361054219": {
+        "shop_group": "BnC"
+      },
+      "shopee!1369115744": {
+        "shop_group": "OS"
+      },
+      "shopee!1372423497": {
+        "shop_group": "OS"
+      },
+      "shopee!1383274575": {
+        "shop_group": "OS"
+      },
+      "shopee!139052282": {
+        "shop_group": "OS"
+      },
+      "shopee!1396550508": {
+        "shop_group": "OS"
+      },
+      "shopee!14063555": {
+        "shop_group": "BnC"
+      },
+      "shopee!1423228767": {
+        "shop_group": "OS"
+      },
+      "shopee!1431517003": {
+        "shop_group": "BnC"
+      },
+      "shopee!1432532085": {
+        "shop_group": "OS"
+      },
+      "shopee!1434796303": {
+        "shop_group": "OS"
+      },
+      "shopee!1435012320": {
+        "shop_group": "OS"
+      },
+      "shopee!1454266055": {
+        "shop_group": "OS"
+      },
+      "shopee!1458176185": {
+        "shop_group": "OS"
+      },
+      "shopee!148045025": {
+        "shop_group": "OS"
+      },
+      "shopee!1509159807": {
+        "shop_group": "BnC"
+      },
+      "shopee!1546856802": {
+        "shop_group": "OS"
+      },
+      "shopee!1595511968": {
+        "shop_group": "BnC"
+      },
+      "shopee!1643441": {
+        "shop_group": "OS"
+      },
+      "shopee!1669293227": {
+        "shop_group": "OS"
+      },
+      "shopee!169532142": {
+        "shop_group": "BnC"
+      },
+      "shopee!19071151": {
+        "shop_group": "OS"
+      },
+      "shopee!232514450": {
+        "shop_group": "OS"
+      },
+      "shopee!234304003": {
+        "shop_group": "OS"
+      },
+      "shopee!263012": {
+        "shop_group": "OS"
+      },
+      "shopee!267459103": {
+        "shop_group": "OS"
+      },
+      "shopee!269296276": {
+        "shop_group": "OS"
+      },
+      "shopee!270655579": {
+        "shop_group": "OS"
+      },
+      "shopee!27495839": {
+        "shop_group": "BnC"
+      },
+      "shopee!290676972": {
+        "shop_group": "OS"
+      },
+      "shopee!291404785": {
+        "shop_group": "OS"
+      },
+      "shopee!320322244": {
+        "shop_group": "OS"
+      },
+      "shopee!324862680": {
+        "shop_group": "OS"
+      },
+      "shopee!345182928": {
+        "shop_group": "OS"
+      },
+      "shopee!367593945": {
+        "shop_group": "OS"
+      },
+      "shopee!379843586": {
+        "shop_group": "OS"
+      },
+      "shopee!382851091": {
+        "shop_group": "OS"
+      },
+      "shopee!383731969": {
+        "shop_group": "OS"
+      },
+      "shopee!398377804": {
+        "shop_group": "OS"
+      },
+      "shopee!410077859": {
+        "shop_group": "OS"
+      },
+      "shopee!410279164": {
+        "shop_group": "OS"
+      },
+      "shopee!419385393": {
+        "shop_group": "OS"
+      },
+      "shopee!423080720": {
+        "shop_group": "BnC"
+      },
+      "shopee!434464724": {
+        "shop_group": "OS"
+      },
+      "shopee!438964675": {
+        "shop_group": "OS"
+      },
+      "shopee!469064007": {
+        "shop_group": "Mart"
+      },
+      "shopee!47383671": {
+        "shop_group": "OS"
+      },
+      "shopee!484389259": {
+        "shop_group": "OS"
+      },
+      "shopee!495469507": {
+        "shop_group": "OS"
+      },
+      "shopee!50134154": {
+        "shop_group": "BnC"
+      },
+      "shopee!535027006": {
+        "shop_group": "OS"
+      },
+      "shopee!556837211": {
+        "shop_group": "OS"
+      },
+      "shopee!61963112": {
+        "shop_group": "OS"
+      },
+      "shopee!626294568": {
+        "shop_group": "OS"
+      },
+      "shopee!639793298": {
+        "shop_group": "OS"
+      },
+      "shopee!639795685": {
+        "shop_group": "OS"
+      },
+      "shopee!66397767": {
+        "shop_group": "BnC"
+      },
+      "shopee!689832791": {
+        "shop_group": "OS"
+      },
+      "shopee!696785222": {
+        "shop_group": "OS"
+      },
+      "shopee!696792281": {
+        "shop_group": "OS"
+      },
+      "shopee!706696130": {
+        "shop_group": "BnC"
+      },
+      "shopee!70793639": {
+        "shop_group": "BnC"
+      },
+      "shopee!716459777": {
+        "shop_group": "OS"
+      },
+      "shopee!733351278": {
+        "shop_group": "BnC"
+      },
+      "shopee!747393": {
+        "shop_group": "BnC"
+      },
+      "shopee!765850265": {
+        "shop_group": "OS"
+      },
+      "shopee!766186299": {
+        "shop_group": "OS"
+      },
+      "shopee!77571535": {
+        "shop_group": "OS"
+      },
+      "shopee!831517616": {
+        "shop_group": "OS"
+      },
+      "shopee!847234520": {
+        "shop_group": "OS"
+      },
+      "shopee!863711032": {
+        "shop_group": "OS"
+      },
+      "shopee!878952694": {
+        "shop_group": "OS"
+      },
+      "shopee!887324178": {
+        "shop_group": "OS"
+      },
+      "shopee!888904625": {
+        "shop_group": "OS"
+      },
+      "shopee!891453328": {
+        "shop_group": "OS"
+      },
+      "shopee!915815268": {
+        "shop_group": "OS"
+      },
+      "shopee!927314159": {
+        "shop_group": "OS"
+      },
+      "shopee!936518924": {
+        "shop_group": "BnC"
+      },
+      "shopee!949039953": {
+        "shop_group": "OS"
+      },
+      "shopee!965393147": {
+        "shop_group": "OS"
+      },
+      "shopee!975865932": {
+        "shop_group": "OS"
+      },
+      "shopee!980657364": {
+        "shop_group": "OS"
+      },
+      "shopee!985139978": {
+        "shop_group": "OS"
+      },
+      "tiki!1": {
+        "shop_group": "Mart"
+      },
+      "tiki!1371": {
+        "shop_group": "BnC"
+      },
+      "tiki!234335": {
+        "shop_group": "OS"
+      },
+      "tiki!277100": {
+        "shop_group": "BnC"
+      },
+      "tiki!340801": {
+        "shop_group": "OS"
+      },
+      "tiki!350228": {
+        "shop_group": "OS"
+      },
+      "tiki!350251": {
+        "shop_group": "OS"
+      },
+      "tiki!353657": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494612950783986609": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494621850344852400": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494649736459357117": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494662202708167656": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494679319103704006": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494691155928058200": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494694951642040563": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494696748526831873": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494707247658469533": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494709672374405541": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494713539415476782": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494784264580205292": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494786921795586392": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494850938887833863": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7494868181005536205": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494871328926894960": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494898064033876096": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494899299893611428": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494960197162862946": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494966448546941866": {
+        "shop_group": "OS"
+      },
+      "tiktok!7494981623622043739": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7495017606153603999": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495082831179713500": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495094925538921159": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495154396378401604": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495158365255338814": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495176646446255044": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495191459769714923": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495210574618593522": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495210789657414022": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495276136723220630": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495333534110026473": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495358887816563158": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495387225737890498": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495467832202725704": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495486314097772762": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495502156567317456": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495645896962705955": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495660608979044903": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495667236707535237": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495754780726430232": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495782972773993390": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495797045566802646": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495812797062548447": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495826593158432882": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7495832881015785538": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495901738727409742": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495943181110380932": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495983833901206463": {
+        "shop_group": "OS"
+      },
+      "tiktok!7495997910232828119": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496005394681858855": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496006309140859248": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496015445656504849": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7496087396248291662": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496122902665070963": {
+        "shop_group": "BnC"
+      },
+      "tiktok!7496136964996762336": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496145793727040062": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496145814725560619": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496186105843845972": {
+        "shop_group": "OS"
+      },
+      "tiktok!7496257950749068260": {
+        "shop_group": "OS"
+      }
+    },
     "label_config": {
       "8204": {
         "pack_size": 1
@@ -32469,7 +33182,7 @@
   "availableSheets": [
     "Overview",
     "Model_Mapping",
-    "a",
+    "Shop_Mapping",
     "Label_Config",
     "Direct_Column",
     "Unified_Index",

@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ConfigValidationModule } from './config-validation/config-validation.module';
+import { ExportTemplateModule } from './export-template/export-template.module';
 import { MappingLookupModule } from './mapping-lookup/mapping-lookup.module';
 import { ConfigObjectModule } from './config-object/config-object.module';
 
 @Module({
-  imports: [MappingLookupModule, ConfigObjectModule, ConfigValidationModule],
+  imports: [MappingLookupModule, ConfigObjectModule, ExportTemplateModule],
   controllers: [AppController],
   providers: [AppService],
 })

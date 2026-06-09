@@ -9,20 +9,20 @@ import * as XLSX from 'xlsx';
 import { readStreamToBuffer } from '../utils/config-object.utils';
 
 /**
- * Finds and downloads the `{clientName}_config` file from Drive.
+ * Finds and downloads a config file from Drive by full config code.
  *
  * @param drive - Authenticated Drive v3 client
  * @param folderId - Drive folder ID
- * @param clientName - Client name without suffix
+ * @param configCode - Full Drive filename (e.g. `mithacare_config`)
  * @returns Parsed workbook and source file name
  * @throws {HttpException} NOT_FOUND when config file is missing
  */
 export async function loadClientConfigWorkbook(
   drive: drive_v3.Drive,
   folderId: string,
-  clientName: string,
+  configCode: string,
 ): Promise<{ workbook: XLSX.WorkBook; configFileName: string }> {
-  const targetFileName = `${clientName}_config`;
+  const targetFileName = configCode;
   const query = `name = '${targetFileName}' and '${folderId}' in parents and trashed = false`;
 
   const searchRes = await drive.files.list({
@@ -32,7 +32,7 @@ export async function loadClientConfigWorkbook(
 
   const files = searchRes.data.files;
   if (!files || files.length === 0) {
-    throw new HttpException(`File not found for client: ${clientName}`, HttpStatus.NOT_FOUND);
+    throw new HttpException(`File not found for config: ${configCode}`, HttpStatus.NOT_FOUND);
   }
 
   const fileId = files[0].id;

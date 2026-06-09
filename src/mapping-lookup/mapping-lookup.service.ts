@@ -5,6 +5,7 @@ import { Readable } from 'stream';
 import * as XLSX from 'xlsx';
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { deriveClientSlug, resolveConfigCode } from '../config-object/utils/config-code.utils';
 import { buildMappingLookups } from './builders/mapping-lookup.builder';
 import { MappingLookupResult, RawSheetRows } from './types/mapping-lookup.types';
 
@@ -30,15 +31,17 @@ export class MappingLookupService {
   }
 
   /**
-   * Downloads `{clientName}_config` from Drive, builds lookup index, writes JSON.
+   * Downloads config from Drive, builds lookup index, writes JSON.
    *
-   * @param clientName - Client name without `_config` suffix
+   * @param configCodeOrClientName - Full config code (`mithacare_config`) or client slug (`danone`)
    * @returns ID-keyed mapping lookup result with `mappingLookups`
    * @throws {HttpException} NOT_FOUND when config file is missing
    * @throws {HttpException} INTERNAL_SERVER_ERROR on Drive API errors
    */
-  async getMappingLookup(clientName: string): Promise<MappingLookupResult> {
-    const targetFileName = `${clientName}_config`;
+  async getMappingLookup(configCodeOrClientName: string): Promise<MappingLookupResult> {
+    const configCode = resolveConfigCode(configCodeOrClientName);
+    const clientSlug = deriveClientSlug(configCode);
+    const targetFileName = configCode;
 
     const query = `name = '${targetFileName}' and '${this.folderId}' in parents and trashed = false`;
 
@@ -50,7 +53,7 @@ export class MappingLookupService {
 
       const files = searchRes.data.files;
       if (!files || files.length === 0) {
-        throw new HttpException(`File not found for client: ${clientName}`, HttpStatus.NOT_FOUND);
+        throw new HttpException(`File not found for config: ${configCode}`, HttpStatus.NOT_FOUND);
       }
 
       const fileId = files[0].id;
@@ -107,7 +110,7 @@ export class MappingLookupService {
       const exportsDir = path.join(process.cwd(), 'exports');
       await fs.mkdir(exportsDir, { recursive: true });
 
-      const filePath = path.join(exportsDir, `${clientName}_mapping_lookup.json`);
+      const filePath = path.join(exportsDir, `${clientSlug}_mapping_lookup.json`);
       await fs.writeFile(filePath, JSON.stringify(lookupResult, null, 2), 'utf-8');
       console.log(`File saved: ${filePath}`);
 

@@ -1,6 +1,6 @@
 ---
 name: Config Object Validation
-overview: "Tích hợp validation Config Object vào endpoint `GET /api/config-object` hiện có: kiểm tra output fields, output_group, sheet mapping; nếu lỗi trả JSON báo lỗi, nếu hợp lệ gọi `MappingLookupService` rồi download file config object như hiện tại."
+overview: "Plan gốc (superseded): validation từng gộp vào `/api/config-object`. Hiện validator thuần dùng nội bộ; response format ECA do `export-template` adapter quyết định qua `GET eca/export-template/validate-config`."
 todos:
   - id: create-validator
     content: Tạo config-object.validator.ts với flattenOutputColumns, isEmptyValue, validateConfigObject
@@ -22,7 +22,18 @@ isProject: false
 
 # Tích hợp Validation Config Object vào `/api/config-object`
 
-## Bối cảnh hiện tại
+> **Superseded:** `buildAndValidateConfigObject()` đã revert theo [split plan](.cursor/plans/split_config_validation_api_9589650b.plan.md). Validation expose qua ECA `validate-config`; `POST export` trả `job_id`.
+
+## ECA Context
+
+Validator thuần tại [`src/config-object/validators/config-object.validator.ts`](src/config-object/validators/config-object.validator.ts) không đổi. Module [`src/export-template/`](src/export-template/) map kết quả sang:
+
+- Success: `{ message: "Configuration is valid!" }`
+- Error: `{ error_messages: string[] }` (từ `validation.errors[].message`)
+
+Param ECA dùng `config` / `config_code` (full Drive filename, vd. `mithacare_config`) thay `client_name`.
+
+## Bối cảnh hiện tại (plan gốc)
 
 - Config Object được build từ sheet Overview thành 4 nhóm: `direct_columns`, `mapping_columns`, `label_columns`, `computing_columns` ([`src/config-object/types/config-object.types.ts`](src/config-object/types/config-object.types.ts))
 - Endpoint hiện tại [`GET /api/config-object?client_name=...`](src/config-object/config-object.controller.ts) chỉ build + download file, **không validate**
